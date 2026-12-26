@@ -1,5 +1,6 @@
 import noUiSlider from '../node_modules/nouislider/dist/nouislider.mjs';
 import { sendData } from './api.js';
+import { isEscapeKey } from './util.js';
 
 const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = uploadForm.querySelector('.img-upload__input');
@@ -240,7 +241,7 @@ function showMessage(template) {
   };
 
   function onMessageKeydown(evt) {
-    if (evt.key === 'Escape') {
+    if (isEscapeKey(evt)) {
       closeMessage();
     }
   }
@@ -258,7 +259,7 @@ function showMessage(template) {
 }
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape' && !document.querySelector('.error, .success')) {
+  if (isEscapeKey(evt) && !document.querySelector('.error, .success')) {
     closeUploadForm();
   }
 }
