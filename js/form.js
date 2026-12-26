@@ -16,6 +16,7 @@ const scaleSmallerButton = uploadForm.querySelector('.scale__control--smaller');
 const scaleBiggerButton = uploadForm.querySelector('.scale__control--bigger');
 const scaleValueInput = uploadForm.querySelector('.scale__control--value');
 const previewImage = uploadForm.querySelector('.img-upload__preview img');
+const effectPreviews = uploadForm.querySelectorAll('.effects__preview');
 const DEFAULT_PREVIEW_IMAGE = previewImage.src;
 let previewImageUrl = null;
 const effectsList = uploadForm.querySelector('.effects__list');
@@ -206,6 +207,10 @@ function closeUploadForm() {
 
   previewImage.src = DEFAULT_PREVIEW_IMAGE;
 
+  effectPreviews.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = '';
+  });
+
   currentScale = 100;
   updateScale();
 
@@ -280,6 +285,10 @@ function onFileInputChange() {
 
     previewImageUrl = URL.createObjectURL(file);
     previewImage.src = previewImageUrl;
+
+    effectPreviews.forEach((effectPreview) => {
+      effectPreview.style.backgroundImage = `url("${previewImageUrl}")`;
+    });
 
     openUploadForm();
   }
